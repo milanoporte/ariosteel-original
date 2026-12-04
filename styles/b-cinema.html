@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>B — سینمایی</title>
+<style>
+  @font-face{font-family:Estedad;src:url(../assets/fonts/Estedad-var.woff2) format("woff2");font-weight:100 900;font-display:swap}
+  @font-face{font-family:Vazirmatn;src:url(../assets/fonts/Vazirmatn.woff2) format("woff2");font-weight:100 900;font-display:swap}
+  :root{
+    --bg:#07080a; --ink:#f4f5f6; --dim:#8d949c; --line:rgba(255,255,255,.12); --red:#e02128;
+    --fd:Estedad,Vazirmatn,sans-serif; --ff:Vazirmatn,sans-serif;
+    --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--ff);font-size:15px;line-height:1.9}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1320px;margin:0 auto;padding:0 48px}
+  .mono{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+
+  /* ── hero ── */
+  .hero{position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+  .hero__img{position:absolute;inset:0}
+  .hero__img img{width:100%;height:100%;object-fit:cover;opacity:.72;
+    transform:scale(1.06);animation:drift 24s ease-in-out infinite alternate}
+  @keyframes drift{to{transform:scale(1.12) translate3d(1.5%,-1%,0)}}
+  .hero__veil{position:absolute;inset:0;
+    background:linear-gradient(to top,#07080a 2%,rgba(7,8,10,.82) 34%,rgba(7,8,10,.25) 62%,rgba(7,8,10,.72) 100%),
+               linear-gradient(to left,rgba(7,8,10,.9) 0%,transparent 52%)}
+  .hero__nav{position:absolute;inset-inline:0;top:0;z-index:3}
+  .hero__nav .wrap{display:flex;align-items:center;justify-content:space-between;height:86px;border-bottom:1px solid var(--line)}
+  .brand{display:flex;align-items:center;gap:12px}
+  .brand img{height:26px;filter:brightness(0) invert(1)}
+  .brand small{font-family:var(--mono);font-size:9px;letter-spacing:.2em;color:var(--dim);display:block;margin-top:2px}
+  .nav{display:flex;gap:30px;font-size:13px;color:#cfd3d7}
+  .nav a:hover{color:#fff}
+  .nav a.on{color:#fff;border-bottom:1px solid var(--red);padding-bottom:4px}
+
+  .hero__body{position:relative;z-index:3;padding-bottom:34px}
+  .hero__tags{display:flex;align-items:center;gap:14px;margin-bottom:26px}
+  .hero__tags span{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:#b9bfc5;
+    border:1px solid var(--line);padding:5px 10px}
+  .hero__tags span.hot{border-color:rgba(224,33,40,.55);color:#ff6a6d}
+
+  h1{font-family:var(--fd);font-weight:800;font-size:clamp(46px,7.2vw,112px);line-height:1.02;
+     letter-spacing:-.03em;margin:0;max-width:15ch}
+  h1,h2,h3{text-wrap:balance}
+  h1 em{font-style:normal;color:var(--red)}
+  .hero__sub{display:flex;align-items:flex-end;justify-content:space-between;gap:40px;margin-top:30px;
+             padding-top:22px;border-top:1px solid var(--line)}
+  .hero__sub p{margin:0;max-width:46ch;color:#b3b9bf;font-size:14.5px;line-height:2}
+  .go{display:inline-flex;align-items:center;gap:12px;font-family:var(--mono);font-size:11px;
+      letter-spacing:.12em;color:#fff;white-space:nowrap}
+  .go b{display:grid;place-items:center;width:46px;height:46px;border:1px solid rgba(255,255,255,.35);
+        border-radius:50%;font-size:15px;transition:.25s}
+  .go:hover b{background:var(--red);border-color:var(--red)}
+
+  .chapters{position:relative;z-index:3;border-top:1px solid var(--line);margin-top:44px}
+  .chapters .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-block:16px}
+  .chapters ol{display:flex;gap:26px;list-style:none;margin:0;padding:0;font-size:12px;color:#9ba2a9;flex-wrap:wrap}
+  .chapters li:first-child{color:#fff}
+  .ticks{display:flex;gap:6px}
+  .ticks i{width:26px;height:2px;background:#3a3f45;display:block}
+  .ticks i.on{background:var(--red);width:40px}
+
+  /* ── spec marquee ── */
+  .strip{border-bottom:1px solid var(--line);overflow:hidden;background:#0a0c0f}
+  .strip div{display:flex;gap:44px;white-space:nowrap;padding:13px 0;animation:run 34s linear infinite}
+  .strip span{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;color:#6f767e}
+  .strip span b{color:#c9cfd5;font-weight:400}
+  @keyframes run{to{transform:translateX(50%)}}
+
+  /* ── numbers ── */
+  .nums{padding:100px 0 96px;border-bottom:1px solid var(--line)}
+  .nums__in{display:grid;grid-template-columns:1.05fr 1fr;gap:80px;align-items:center}
+  .nums h2{font-family:var(--fd);font-weight:800;font-size:clamp(28px,3.2vw,44px);line-height:1.24;
+           letter-spacing:-.025em;margin:18px 0 20px}
+  .nums p{color:#9aa1a8;margin:0;max-width:42ch}
+  .grid4{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line)}
+  .grid4 div{background:#0a0c0f;padding:34px 28px}
+  .grid4 b{display:block;font-family:var(--fd);font-weight:800;font-size:clamp(40px,4.6vw,64px);
+           line-height:1;letter-spacing:-.03em}
+  .grid4 b sup{font-family:var(--mono);font-size:13px;color:var(--red);vertical-align:super;margin-inline-start:4px}
+  .grid4 span{display:block;margin-top:14px;font-size:12px;color:var(--dim);letter-spacing:.02em}
+
+  .switch{position:fixed;inset-inline:0;bottom:0;z-index:99;background:#000;border-top:1px solid #222;
+           display:flex;align-items:center;justify-content:center;gap:6px;padding:8px 14px;
+           font-family:var(--mono);font-size:10.5px;letter-spacing:.08em}
+  .switch a{color:#8b9198;padding:4px 9px;border:1px solid #24282d}
+  .switch a:hover{color:#fff;border-color:#4a4f55}
+  .switch a.on{background:#fff;color:#0a0a0a;border-color:#fff}
+  .switch span{color:#5c6268;margin-inline-end:8px}
+
+  @media(max-width:900px){
+    .wrap{padding:0 22px}
+    .nav{display:none}
+    .hero__sub{flex-direction:column;align-items:flex-start;gap:18px}
+    .nums__in{grid-template-columns:1fr;gap:40px}
+    .chapters ol{gap:14px;font-size:11px}
+    h1{max-width:90%}
+    body{padding-bottom:44px}
+  }
+@media(max-width:640px){.switch{justify-content:flex-start;overflow-x:auto;padding-inline:10px;scrollbar-width:none}.switch::-webkit-scrollbar{display:none}}
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="hero__img"><img src="../assets/img/cinema-refinery.jpg" alt=""></div>
+  <div class="hero__veil"></div>
+
+  <header class="hero__nav"><div class="wrap">
+    <div class="brand">
+      <img src="../assets/img/logo-white.png" alt="آریو استیل کنترل">
+      <div><small>ARIO STEEL CONTROL<br>EST. 1385</small></div>
+    </div>
+    <nav class="nav"><a class="on" href="#">خانه</a><a href="#">محصولات</a><a href="#">پروژه‌ها</a><a href="#">درباره</a><a href="#">تماس</a></nav>
+    <span class="mono">FA / ۱۴۰۵</span>
+  </div></header>
+
+  <div class="hero__body"><div class="wrap">
+    <div class="hero__tags">
+      <span class="hot">NIGHT SHIFT — 03:40</span>
+      <span>SOUTH PARS / PHASE 8</span>
+      <span>۱۶۷ قرارداد</span>
+    </div>
+    <h1>تأمینی که در<br><em>سابقه</em> می‌ماند.</h1>
+    <div class="hero__sub">
+      <p>از پالایشگاه‌های پارس جنوبی تا پتروشیمی‌های ماهشهر؛ اقلام پایپینگ، شیرآلات و ابزار دقیق
+         با مدارک فنی و بازرسی شخص ثالث، در زمان‌بندی توافق‌شده.</p>
+      <a class="go" href="#">مشاهدهٔ سوابق <b>←</b></a>
+    </div>
+  </div></div>
+
+  <div class="chapters"><div class="wrap">
+    <ol>
+      <li>پارس جنوبی</li><li>پتروشیمی بوشهر</li><li>زاگرس</li><li>مرجان</li><li>مپنا</li><li>کیسون</li>
+    </ol>
+    <div class="ticks"><i class="on"></i><i></i><i></i><i></i></div>
+  </div></div>
+</section>
+
+<div class="strip"><div>
+  <span><b>ASME B16.9</b></span><span>MSS SP-75</span><span><b>API 6D</b></span><span>API 598</span>
+  <span><b>4–20 mA</b></span><span>HART</span><span><b>ISO 13709</b></span><span>NACE MR0175</span>
+  <span><b>ASME B16.9</b></span><span>MSS SP-75</span><span><b>API 6D</b></span><span>API 598</span>
+  <span><b>4–20 mA</b></span><span>HART</span><span><b>ISO 13709</b></span><span>NACE MR0175</span>
+</div></div>
+
+<section class="nums"><div class="wrap nums__in">
+  <div>
+    <span class="mono">۰۲ — WHY US</span>
+    <h2>یک مسئول فنی،<br>برای هر گروه کالا.</h2>
+    <p>ساختار تأمین ما بر پایهٔ گروه کالا سازمان‌دهی شده است، نه بر پایهٔ برند؛ هر گروه کارشناس
+       اختصاصی، فهرست وندورهای تأییدشده و بازهٔ مشخصی از استانداردها دارد.</p>
+  </div>
+  <div class="grid4">
+    <div><b>۱۶۷</b><span>قرارداد ثبت‌شده</span></div>
+    <div><b>۱۵<sup>+</sup></b><span>کارفرمای صنعتی</span></div>
+    <div><b>۶۰<sup>+</sup></b><span>گروه کالای تأمین‌شده</span></div>
+    <div><b>۱۴</b><span>استان تحت پوشش</span></div>
+  </div>
+</div></section>
+
+<div class="switch">
+  <span>STYLE</span>
+  <a href="index.html">همه</a>
+  <a href="a-light.html">A — روشن</a>
+  <a class="on" href="b-cinema.html">B — سینمایی</a>
+  <a href="c-soft.html">C — نرم</a>
+  <a href="d-brutal.html">D — بروتال</a>
+  <a href="e-mapna.html">E — انسانی</a>
+</div>
+
+</body>
+</html>

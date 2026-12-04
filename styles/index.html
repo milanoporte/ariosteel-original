@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>چهار جهت طراحی — آریو استیل کنترل</title>
+<style>
+  @font-face{font-family:Estedad;src:url(../assets/fonts/Estedad-var.woff2) format("woff2");font-weight:100 900;font-display:swap}
+  @font-face{font-family:Vazirmatn;src:url(../assets/fonts/Vazirmatn.woff2) format("woff2");font-weight:100 900;font-display:swap}
+  :root{
+    --paper:#f1eee7; --paper-2:#e9e5dc; --ink:#14161a; --muted:#6d6a63;
+    --line:#d3cec3; --red:#d81f26;
+    --fd:Estedad,Vazirmatn,sans-serif; --ff:Vazirmatn,sans-serif;
+    --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--ff);
+       font-size:15px;line-height:1.85;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 40px}
+  .mono{font-family:var(--mono);font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
+
+  header{border-bottom:1px solid var(--line);position:sticky;top:0;z-index:9;
+         background:rgba(241,238,231,.98);backdrop-filter:blur(8px)}
+  .head{display:flex;align-items:center;justify-content:space-between;height:66px;gap:20px}
+  .brand{display:flex;align-items:baseline;gap:10px}
+  .brand b{font-family:var(--fd);font-weight:800;font-size:17px}
+  .back{font-size:12.5px;color:#3d3f43;border-bottom:1px solid transparent}
+  .back:hover{border-color:var(--red);color:var(--red)}
+
+  .intro{padding-block:64px 40px;display:flex;align-items:flex-end;justify-content:space-between;gap:40px;flex-wrap:wrap}
+  .intro h1{font-family:var(--fd);font-weight:800;font-size:clamp(32px,4.4vw,54px);line-height:1.14;
+            letter-spacing:-.03em;margin:14px 0 0;max-width:18ch;text-wrap:balance}
+  .intro p{margin:0;max-width:46ch;color:#4a4d52;font-size:14px;line-height:2;padding-bottom:6px}
+  .rule{display:flex;align-items:center;gap:10px;margin-bottom:4px}
+  .rule i{width:7px;height:7px;background:var(--red);border-radius:50%;display:block}
+
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:28px 26px;padding-bottom:20px}
+  .card{border:1px solid var(--line);background:#f7f5f0;transition:.22s;display:flex;flex-direction:column}
+  .card:hover{border-color:#b9b3a7;box-shadow:0 20px 44px -26px rgba(20,22,26,.4)}
+  .shot{display:block;position:relative;overflow:hidden;background:#0b0c0e;border-bottom:1px solid var(--line)}
+  .shot img{display:block;width:100%;height:auto;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+  .card:hover .shot img{transform:scale(1.015)}
+  .card--wide{grid-column:1/-1;display:grid;grid-template-columns:1.12fr 1fr;align-items:stretch}
+  .card--wide .shot{border-bottom:0;border-inline-end:1px solid var(--line)}
+  .card--wide .body{padding:30px 32px;justify-content:center}
+  .card--wide .body h2{font-size:23px}
+  .card--wide .body p{max-width:44ch;font-size:13.5px}
+  .card--wide .traits{margin-top:16px}
+  .badge{display:inline-block;font-family:var(--mono);font-size:8.5px;letter-spacing:.14em;color:#fff;
+         background:var(--red);padding:2px 7px;vertical-align:3px;margin-inline-start:8px;font-weight:400}
+  .tag{position:absolute;top:12px;inset-inline-start:12px;background:var(--paper);border:1px solid var(--line);
+       font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;padding:4px 8px}
+  .body{padding:20px 22px 22px;display:flex;flex-direction:column;flex:1}
+  .row{display:flex;align-items:baseline;justify-content:space-between;gap:14px}
+  .body h2{font-family:var(--fd);font-weight:800;font-size:19px;letter-spacing:-.01em;margin:0}
+  .body .n{font-family:var(--mono);font-size:11px;color:var(--red);letter-spacing:.1em}
+  .body p{margin:8px 0 0;font-size:13px;line-height:1.95;color:#54575c;max-width:46ch}
+  .traits{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0;padding:0;list-style:none}
+  .traits li{font-size:11px;color:#5b5e63;border:1px solid var(--line);padding:2px 8px;background:var(--paper)}
+  .open{display:inline-flex;align-items:center;gap:8px;margin-top:auto;padding-top:16px;font-size:12.5px;font-weight:600;
+        color:var(--ink);align-self:flex-start}
+  .open span{border-bottom:1px solid var(--ink);padding-bottom:2px}
+  .card:hover .open{color:var(--red)}
+  .card:hover .open span{border-color:var(--red)}
+
+  .help{border-top:1px solid var(--line);margin-top:34px;padding-block:34px 0;display:grid;
+        grid-template-columns:repeat(3,1fr);gap:26px}
+  .help div{border-inline-start:2px solid var(--line);padding-inline-start:16px}
+  .help b{display:block;font-size:12.5px;margin-bottom:4px}
+  .help span{font-size:12px;color:#5d6065;line-height:1.9}
+  .help div:nth-child(1){border-color:var(--red)}
+
+  footer{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+         border-top:1px solid var(--line);margin-top:44px;padding-block:22px 34px}
+  footer .mono{font-size:10px}
+
+  @media(max-width:900px){
+    .wrap{padding:0 18px}
+    .intro{padding-block:34px 22px}
+    .grid{grid-template-columns:1fr;gap:20px}
+    .card--wide{grid-template-columns:1fr}
+    .card--wide .shot{border-inline-end:0;border-bottom:1px solid var(--line)}
+    .card--wide .body{padding:20px 22px 22px}
+    .card--wide .body h2{font-size:19px}
+    .help{grid-template-columns:1fr;gap:18px}
+    .head{height:auto;padding-block:12px;gap:12px}
+    .brand{gap:8px}
+    .brand .mono{display:none}
+    .brand b{font-size:15.5px}
+    .back{font-size:11.5px;white-space:nowrap}
+  }
+</style>
+</head>
+<body>
+
+<header><div class="wrap head">
+  <a class="brand" href="../index.html"><b>آریو استیل کنترل</b><span class="mono">ASC — STUDIO</span></a>
+  <a class="back" href="../index.html">بازگشت به سایت اصلی ←</a>
+</div></header>
+
+<section class="wrap intro">
+  <div>
+    <div class="rule"><i></i><span class="mono">۰۱ — DESIGN DIRECTIONS</span></div>
+    <h1>پنج جهت طراحی، برای یک محتوای واحد.</h1>
+  </div>
+  <p>هر نمونه یک صفحهٔ واقعی و قابل اسکرول است، نه عکس. با همان اطلاعات شرکت ساخته شده تا حس
+     واقعی هر سبک را ببینی؛ فقط روی تصویر هر کارت کلیک کن.</p>
+</section>
+
+<div class="wrap grid">
+
+  <a class="card" href="a-light.html">
+    <span class="shot"><span class="tag">A — LIGHT / ENGINEERING</span><img src="thumbs/a.jpg" alt="نمونهٔ روشن مهندسی"></span>
+    <div class="body">
+      <div class="row"><h2>روشن و مهندسی</h2><span class="n">A</span></div>
+      <p>زمینهٔ کاغذی، خطوط شبکهٔ فنی و تایپوگرافی درشت. نزدیک به زبان کاتالوگ و دیتاشیت صنعتی؛
+         جدی و شفاف، بدون افکت اضافه.</p>
+      <ul class="traits"><li>خواناترین حالت</li><li>شبکهٔ ۱۲ ستونی</li><li>مناسب چاپ و کاتالوگ</li></ul>
+      <span class="open"><span>دیدن نمونهٔ کامل</span></span>
+    </div>
+  </a>
+
+  <a class="card" href="b-cinema.html">
+    <span class="shot"><span class="tag">B — CINEMA / NIGHT</span><img src="thumbs/b.jpg" alt="نمونهٔ سینمایی شب"></span>
+    <div class="body">
+      <div class="row"><h2>سینمایی و شب</h2><span class="n">B</span></div>
+      <p>تصویر تمام‌صفحه از پالایشگاه در شب، تیتر بزرگ و فضای خالی زیاد. حس «پروژهٔ بزرگ» می‌دهد
+         و برای جذب کارفرمای صنعتی قوی است.</p>
+      <ul class="traits"><li>تصویرمحور</li><li>تأثیرگذارترین برداشت اول</li><li>سنگین‌تر برای موبایل</li></ul>
+      <span class="open"><span>دیدن نمونهٔ کامل</span></span>
+    </div>
+  </a>
+
+  <a class="card" href="c-soft.html">
+    <span class="shot"><span class="tag">C — SOFT / CORPORATE</span><img src="thumbs/c.jpg" alt="نمونهٔ نرم شرکتی"></span>
+    <div class="body">
+      <div class="row"><h2>نرم و شرکتی</h2><span class="n">C</span></div>
+      <p>پس‌زمینهٔ روشن آبی، کارت‌های گرد و سایهٔ ملایم. آشناترین الگو برای شرکت‌های B2B؛
+         سریع اعتماد می‌سازد و برای مخاطب غیرفنی راحت‌تر است.</p>
+      <ul class="traits"><li>امن‌ترین انتخاب</li><li>کارت‌محور</li><li>کمترین ریسک سلیقه‌ای</li></ul>
+      <span class="open"><span>دیدن نمونهٔ کامل</span></span>
+    </div>
+  </a>
+
+  <a class="card" href="d-brutal.html">
+    <span class="shot"><span class="tag">D — BRUTAL / INDUSTRIAL</span><img src="thumbs/d.jpg" alt="نمونهٔ بروتال صنعتی"></span>
+    <div class="body">
+      <div class="row"><h2>بروتال صنعتی</h2><span class="n">D</span></div>
+      <p>خطوط ضخیم، جدول فهرست کالا و بلوک قرمز. شبیه بروشور کارگاهی و مهر و موم محموله؛
+         شخصیت دارد و از قالب‌های معمول جدا می‌شود.</p>
+      <ul class="traits"><li>شخصیت‌دارترین</li><li>جدول‌محور</li><li>جسورانه‌تر</li></ul>
+      <span class="open"><span>دیدن نمونهٔ کامل</span></span>
+    </div>
+  </a>
+
+  <a class="card card--wide" href="e-mapna.html">
+    <span class="shot"><span class="tag">E — HUMAN / CORPORATE</span><img src="thumbs/e.jpg" alt="نمونهٔ انسانی و شرکت"></span>
+    <div class="body">
+      <div class="row"><h2>انسانی و شرکت <span class="badge">NEW</span></h2><span class="n">E</span></div>
+      <p>پس‌زمینهٔ روشن، آبی سرمه‌ای، کارت‌های گرد با عکس و متن‌های کوتاه. همان حس «شرکت خوش‌برخوردِ»
+         مپنا، بدون سنگینی سازمانی‌اش: آزمون‌پسندترین گزینه برای کارفرمای غیرفنی و برای موبایل.</p>
+      <ul class="traits"><li>نزدیک‌ترین حس به مپنا</li><li>کارت‌های ۲×۲ دسترسی سریع</li><li>متن ساده و انسانی</li></ul>
+      <span class="open"><span>دیدن نمونهٔ کامل</span></span>
+    </div>
+  </a>
+
+</div>
+
+<section class="wrap help">
+  <div><b>اگر شک داری</b><span>A و C کم‌ریسک‌ترین‌اند: A برای مخاطب فنی و مناقصه، C برای مخاطب عام و بازاریابی.</span></div>
+  <div><b>ترکیب هم ممکن است</b><span>می‌شود ساختار روشن A را گرفت و فقط هیرو و بخش پروژه‌ها را سینمایی B کرد.</span></div>
+  <div><b>مهم‌تر از رنگ</b><span>آنچه انتخاب می‌کنی بیشتر «میزان تصویر، فاصله و جسارت تیتر» است تا پالت رنگی.</span></div>
+</section>
+
+<footer class="wrap">
+  <span class="mono">ASC — DESIGN DIRECTIONS / ۱۴۰۵</span>
+  <span class="mono">۵ SAMPLES · REAL CONTENT · RTL</span>
+</footer>
+
+</body>
+</html>

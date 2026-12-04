@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C — نرم و شرکتی</title>
+<style>
+  @font-face{font-family:Estedad;src:url(../assets/fonts/Estedad-var.woff2) format("woff2");font-weight:100 900;font-display:swap}
+  @font-face{font-family:Vazirmatn;src:url(../assets/fonts/Vazirmatn.woff2) format("woff2");font-weight:100 900;font-display:swap}
+  :root{
+    --bg:#f5f7fa; --card:#ffffff; --ink:#0e1721; --body:#4a5a6a; --soft:#7c8b9a;
+    --line:#e3e9f0; --red:#e03a41; --navy:#0f2c46;
+    --fd:Estedad,Vazirmatn,sans-serif; --ff:Vazirmatn,sans-serif;
+    --shadow:0 1px 2px rgba(15,44,70,.04),0 12px 32px -12px rgba(15,44,70,.16);
+    --shadow-lg:0 2px 4px rgba(15,44,70,.04),0 32px 64px -24px rgba(15,44,70,.24);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--ff);font-size:15px;line-height:1.9;
+       -webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:50px;padding:0 26px;
+       border-radius:14px;font-size:14px;font-weight:500;transition:.22s;white-space:nowrap}
+  .btn--p{background:var(--red);color:#fff;box-shadow:0 10px 24px -10px rgba(224,58,65,.65)}
+  .btn--p:hover{transform:translateY(-1px);box-shadow:0 16px 30px -12px rgba(224,58,65,.7)}
+  .btn--s{background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:0 1px 2px rgba(15,44,70,.05)}
+  .btn--s:hover{border-color:#cfd9e4}
+
+  /* header */
+  header{position:sticky;top:0;z-index:9;padding:14px 0;
+         background:rgba(245,247,250,.82);backdrop-filter:blur(14px)}
+  .head{display:flex;align-items:center;justify-content:space-between;gap:20px;
+        background:#fff;border:1px solid var(--line);border-radius:18px;padding:10px 14px 10px 10px;box-shadow:var(--shadow)}
+  .brand{display:flex;align-items:center;gap:10px;padding-inline-start:6px}
+  .brand img{height:26px}
+  .brand b{font-family:var(--fd);font-weight:700;font-size:15px}
+  nav{display:flex;gap:6px}
+  nav a{padding:8px 13px;border-radius:10px;font-size:13.5px;color:var(--body);transition:.18s}
+  nav a:hover{background:#f2f5f9;color:var(--ink)}
+  nav a.on{background:#0e1721;color:#fff}
+
+  /* hero */
+  .hero{padding:60px 0 0;text-align:center}
+  .pill{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);
+        border-radius:999px;padding:6px 14px;font-size:12px;color:var(--body);box-shadow:0 1px 2px rgba(15,44,70,.04)}
+  .pill i{width:6px;height:6px;border-radius:50%;background:#25b36b;display:block;box-shadow:0 0 0 3px rgba(37,179,107,.15)}
+  h1{font-family:var(--fd);font-weight:800;font-size:clamp(36px,5.2vw,64px);line-height:1.14;
+     letter-spacing:-.03em;margin:26px auto 0;max-width:17ch}
+  h1 span{background:linear-gradient(180deg,transparent 62%,rgba(224,58,65,.16) 62%);padding:0 4px}
+  .hero p{max-width:56ch;margin:20px auto 0;color:var(--body);font-size:15.5px}
+  .hero__acts{display:flex;justify-content:center;gap:10px;margin-top:28px;flex-wrap:wrap}
+  .trust{display:flex;justify-content:center;align-items:center;gap:22px;margin-top:26px;flex-wrap:wrap}
+  .trust span{font-size:11.5px;color:var(--soft);letter-spacing:.02em}
+  .trust b{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:#9aa8b6}
+
+  /* visual */
+  .visual{margin-top:44px;position:relative}
+  .visual__img{border-radius:26px;overflow:hidden;box-shadow:var(--shadow-lg);border:1px solid rgba(255,255,255,.6)}
+  .visual__img img{display:block;width:100%;height:420px;object-fit:cover}
+  .float{position:absolute;inset-inline-start:-22px;bottom:-26px;background:#fff;border-radius:18px;
+         padding:18px 22px;box-shadow:var(--shadow-lg);border:1px solid var(--line);text-align:start}
+  .float b{display:block;font-family:var(--fd);font-weight:800;font-size:30px;line-height:1.1;letter-spacing:-.02em}
+  .float span{font-size:11.5px;color:var(--soft)}
+  .float__row{display:flex;gap:26px}
+
+  /* cards */
+  .sec{padding:88px 0 0}
+  h1,h2,h3{text-wrap:balance}
+  .sec__head{max-width:56ch;margin-bottom:28px}
+  .eyebrow{font-size:11.5px;color:var(--red);font-weight:600;letter-spacing:.02em}
+  h2{font-family:var(--fd);font-weight:800;font-size:clamp(26px,3.4vw,40px);line-height:1.22;
+     letter-spacing:-.025em;margin:10px 0 0}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px 24px 24px;
+        box-shadow:var(--shadow);transition:.25s}
+  .card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg);border-color:#d7e1ec}
+  .ico{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;margin-bottom:18px;
+       background:linear-gradient(180deg,#f8fafc,#eef3f9);border:1px solid var(--line);color:var(--navy)}
+  .ico svg{width:21px;height:21px}
+  .card b{display:block;font-family:var(--fd);font-weight:700;font-size:17px;margin-bottom:8px}
+  .card p{margin:0;font-size:13.5px;line-height:1.95;color:var(--body)}
+  .card u{display:inline-flex;align-items:center;gap:6px;margin-top:16px;text-decoration:none;
+          font-size:12.5px;color:var(--red);font-weight:600}
+
+  /* cta */
+  .cta{margin:64px 0 0;background:#fff;border:1px solid var(--line);border-radius:26px;padding:38px 36px;
+       display:flex;align-items:center;justify-content:space-between;gap:26px;box-shadow:var(--shadow);
+       background-image:radial-gradient(600px 200px at 100% 0%,rgba(224,58,65,.07),transparent 70%)}
+  .cta h3{font-family:var(--fd);font-weight:800;font-size:24px;margin:0 0 6px;letter-spacing:-.02em}
+  .cta p{margin:0;color:var(--body);font-size:13.5px}
+
+  .switch{position:fixed;inset-inline:0;bottom:0;z-index:99;background:#0e1721;color:#eee;
+           display:flex;align-items:center;justify-content:center;gap:6px;padding:8px 14px;
+           font-family:ui-monospace,monospace;font-size:10.5px;letter-spacing:.08em}
+  .switch a{color:#98a3ae;padding:4px 9px;border:1px solid #24313f;border-radius:6px}
+  .switch a:hover{color:#fff}
+  .switch a.on{background:#fff;color:#0e1721;border-color:#fff}
+  .switch span{color:#5d6a78;margin-inline-end:8px}
+
+  @media(max-width:900px){
+    .wrap{padding:0 18px}
+    nav{display:none}
+    .hero{padding-top:34px}
+    .visual__img img{height:260px}
+    .float{position:static;margin-top:14px;inset-inline:auto}
+    .cards{grid-template-columns:1fr}
+    .cta{flex-direction:column;align-items:flex-start;padding:26px 22px}
+    body{padding-bottom:44px}
+  }
+@media(max-width:640px){.switch{justify-content:flex-start;overflow-x:auto;padding-inline:10px;scrollbar-width:none}.switch::-webkit-scrollbar{display:none}}
+</style>
+</head>
+<body>
+
+<header><div class="wrap">
+  <div class="head">
+    <div class="brand"><img src="../assets/img/logo-red.png" alt=""><b>آریو استیل کنترل</b></div>
+    <nav><a class="on" href="#">خانه</a><a href="#">محصولات</a><a href="#">پروژه‌ها</a><a href="#">درباره</a><a href="#">تماس</a></nav>
+    <a class="btn btn--p" href="#" style="height:40px;border-radius:11px;padding:0 18px;font-size:13px">استعلام قیمت</a>
+  </div>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <span class="pill"><i></i> از ۱۳۸۵ — تأمین‌کنندهٔ تجهیزات صنایع نفت و گاز</span>
+  <h1>تجهیزات صنعتی را <span>مطمئن</span> تأمین کنید.</h1>
+  <p>اقلام پایپینگ، شیرآلات و ابزار دقیق، با مدارک فنی کامل و تأمین از وندورهای مورد تأیید کارفرما —
+     برای پالایشگاه‌ها، پتروشیمی‌ها و نیروگاه‌ها.</p>
+  <div class="hero__acts">
+    <a class="btn btn--p" href="#">ارسال استعلام</a>
+    <a class="btn btn--s" href="#">دریافت کاتالوگ</a>
+  </div>
+  <div class="trust">
+    <span>مورد اعتماد</span>
+    <b>NIGC</b><b>PETROPARS</b><b>MAPNA</b><b>OICO</b><b>PARDIS</b>
+  </div>
+
+  <div class="visual">
+    <div class="visual__img"><img src="../assets/img/cap-piping.jpg" alt=""></div>
+    <div class="float">
+      <div class="float__row">
+        <div><b>۱۶۷</b><span>قرارداد ثبت‌شده</span></div>
+        <div><b>۹۸٪</b><span>تحویل در زمان مقرر</span></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <div class="sec__head">
+    <span class="eyebrow">چرا آریو استیل کنترل</span>
+    <h2>سه چیزی که کار را ساده می‌کند</h2>
+  </div>
+  <div class="cards">
+    <div class="card">
+      <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 7h16M4 12h10M4 17h7"/><circle cx="18" cy="16" r="3"/></svg></div>
+      <b>یک مسئول فنی برای هر گروه</b>
+      <p>به‌جای پرسه زدن بین تأمین‌کننده‌ها، یک کارشناس مشخص پاسخ فنی و تجاری می‌دهد.</p>
+      <u>گروه‌های کالا ←</u>
+    </div>
+    <div class="card">
+      <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h6M9 16h6"/></svg></div>
+      <b>مدرک، همراه هر محموله</b>
+      <p>MTC، گواهی کالیبراسیون، گزارش بازرسی و مدارک فنی — قابل ردیابی و بایگانی.</p>
+      <u>مدارک و استانداردها ←</u>
+    </div>
+    <div class="card">
+      <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+      <b>زمان‌بندی واقعی، نه وعده</b>
+      <p>تأیید وندور، بازرسی شخص ثالث و لجستیک از روز اول برنامه‌ریزی می‌شود.</p>
+      <u>فرایند تأمین ←</u>
+    </div>
+  </div>
+
+  <div class="cta">
+    <div>
+      <h3>فهرست اقلام یا دیتاشیت را بفرستید</h3>
+      <p>کارشناس گروه مربوطه، حداکثر تا ۲۴ ساعت کاری قیمت و انطباق را اعلام می‌کند.</p>
+    </div>
+    <a class="btn btn--p" href="#">ارسال استعلام</a>
+  </div>
+</div></section>
+
+<div class="switch">
+  <span>STYLE</span>
+  <a href="index.html">همه</a>
+  <a href="a-light.html">A — روشن</a>
+  <a href="b-cinema.html">B — سینمایی</a>
+  <a class="on" href="c-soft.html">C — نرم</a>
+  <a href="d-brutal.html">D — بروتال</a>
+  <a href="e-mapna.html">E — انسانی</a>
+</div>
+
+</body>
+</html>

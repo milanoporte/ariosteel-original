@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تماس و استعلام قیمت — آریو استیل کنترل</title>
+<meta name="description" content="ارسال استعلام قیمت به آریو استیل کنترل؛ پاسخ حداکثر تا ۲۴ ساعت کاری. تلفن، ایمیل و نشانی دفتر مرکزی تهران.">
+<meta property="og:title" content="تماس و استعلام قیمت — آریو استیل کنترل">
+<meta property="og:image" content="assets/img/cinema-control.jpg">
+<link rel="preload" href="assets/fonts/Vazirmatn.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/Estedad-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="assets/img/favicon.png" type="image/png">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="theme.css">
+</head>
+<body>
+
+<div class="scroll-progress" aria-hidden="true"><span></span></div>
+
+<div class="demo-bar">
+  <span>پیش‌نمایش طراحی — نسخهٔ شمای گرافیکی</span>
+  <span class="demo-bar__hint">محتوا و تصاویر نمونه‌اند و جایگزین می‌شوند</span>
+</div>
+
+<header class="site-head" id="siteHead">
+  <div class="container head__inner">
+    <a class="brand" href="index.html" aria-label="آریو استیل کنترل">
+      <img class="brand__logo" src="assets/img/logo-red.png" alt="آریو استیل کنترل" width="78" height="30">
+      <span class="brand__text">
+        <strong>آریو استیل کنترل</strong>
+        <small>Ario Steel Control</small>
+      </span>
+    </a>
+
+    <nav class="nav" aria-label="ناوبری اصلی">
+      <a href="index.html">خانه</a>
+      <a href="products.html">محصولات</a>
+      <a href="projects.html">پروژه‌ها</a>
+      <a href="about.html">درباره ما</a>
+      <a href="contact.html" aria-current="page">تماس</a>
+    </nav>
+
+    <div class="head__actions">
+      <a class="lang" href="#" aria-label="English version">EN</a>
+      <a class="btn btn--ghost" href="tel:+982188540198" dir="ltr">021 8854 0198</a>
+      <a class="btn btn--solid" href="#rfq">استعلام قیمت</a>
+    </div>
+
+    <button class="burger" aria-label="منو" aria-expanded="false"><span></span><span></span></button>
+  </div>
+</header>
+
+<main>
+
+  <section class="page-hero page-hero--tight">
+    <div class="page-hero__media">
+      <img src="assets/img/cinema-control.jpg" alt="اتاق کنترل و ابزار دقیق">
+    </div>
+    <div class="container page-hero__inner">
+      <nav class="crumbs" aria-label="مسیر">
+        <a href="index.html">خانه</a><span>/</span><span>تماس</span>
+      </nav>
+      <h1>استعلام خود را <em>ارسال</em> کنید</h1>
+      <p class="lead">
+        کارشناس گروه کالای مربوطه، انطباق فنی و قیمت را بررسی می‌کند
+        و حداکثر تا ۲۴ ساعت کاری پاسخ می‌دهد.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" id="rfq">
+    <div class="container contact-split">
+
+      <form class="form form--big" id="rfqForm" action="#">
+        <div class="field">
+          <label for="f-name">نام و نام خانوادگی</label>
+          <input id="f-name" type="text" placeholder="مثلاً: رضا محمدی" required>
+        </div>
+        <div class="field">
+          <label for="f-co">شرکت / کارفرما</label>
+          <input id="f-co" type="text" placeholder="نام شرکت" required>
+        </div>
+        <div class="field">
+          <label for="f-phone">تلفن تماس</label>
+          <input id="f-phone" type="tel" placeholder="0912 000 0000" dir="ltr" required>
+        </div>
+        <div class="field">
+          <label for="f-email">ایمیل</label>
+          <input id="f-email" type="email" placeholder="name@company.com" dir="ltr" required>
+        </div>
+        <div class="field field--full">
+          <label for="f-group">گروه کالا</label>
+          <select id="f-group">
+            <option>اقلام پایپینگ</option>
+            <option>شیرآلات صنعتی</option>
+            <option>ابزار دقیق و کنترل</option>
+            <option>تجهیزات ثابت و دوار</option>
+            <option>ساخت و مهندسی</option>
+            <option>سایر / چند گروه</option>
+          </select>
+        </div>
+        <div class="field field--full">
+          <label for="f-msg">شرح درخواست</label>
+          <textarea id="f-msg" rows="4" placeholder="سایز، استاندارد، کلاس فشاری، متریال و مقدار…"></textarea>
+        </div>
+        <label class="upload field--full">
+          <input type="file" id="f-file" hidden>
+          <span class="upload__icon">＋</span>
+          <span class="upload__text">بارگذاری فهرست اقلام یا دیتاشیت <small>PDF, XLSX, ZIP — حداکثر ۱۰ مگابایت</small></span>
+        </label>
+        <button class="btn btn--solid btn--lg field--full" type="submit">ارسال استعلام</button>
+        <p class="form__promise field--full"><i></i> پاسخ حداکثر تا ۲۴ ساعت کاری — همین مسیر به کارشناس گروه مربوطه می‌رسد.</p>
+        <p class="form__note field--full">این فرم در نسخهٔ نهایی به ایمیل و CRM متصل می‌شود.</p>
+      </form>
+
+      <div>
+        <div class="contact-cards">
+          <div class="ccard">
+            <span class="ccard__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6.5 3h3l1.5 4-2 1.5a12 12 0 0 0 6.5 6.5L17 13l4 1.5v3a3 3 0 0 1-3.2 3A17 17 0 0 1 3.5 6.2 3 3 0 0 1 6.5 3Z"/></svg></span>
+            <div>
+              <b>تلفن</b>
+              <a href="tel:+982188540198" dir="ltr">+98 21 8854 0198</a><br>
+              <a href="tel:+982188751207" dir="ltr">+98 21 8875 1207</a>
+            </div>
+          </div>
+          <div class="ccard">
+            <span class="ccard__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 7l9 6 9-6"/></svg></span>
+            <div>
+              <b>ایمیل</b>
+              <a href="mailto:info@ariosteel.com" dir="ltr">info@ariosteel.com</a><br>
+              <a href="mailto:sales@ariosteel.com" dir="ltr">sales@ariosteel.com</a>
+            </div>
+          </div>
+          <div class="ccard">
+            <span class="ccard__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s7-6.3 7-11a7 7 0 1 0-14 0c0 4.7 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+            <div>
+              <b>دفتر مرکزی</b>
+              <p>تهران، خیابان شهید بهشتی، خیابان عباس میرزا (اندیشه)، پلاک ۸۷، واحد ۳<br>کد پستی: <span dir="ltr">1968633953</span></p>
+            </div>
+          </div>
+          <div class="ccard">
+            <span class="ccard__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span>
+            <div>
+              <b>ساعات کاری</b>
+              <p>شنبه تا چهارشنبه، ۸:۰۰ تا ۱۷:۰۰<br>پنجشنبه، ۸:۰۰ تا ۱۳:۰۰</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="mapbox">
+          <img src="assets/img/iran-map.svg" alt="نقشهٔ ایران و موقعیت دفتر مرکزی" loading="lazy">
+          <span class="map__pin" style="--x:38.2%;--y:27.8%" data-name="دفتر مرکزی — تهران"><i></i></span>
+          <span class="mapbox__label">دفتر مرکزی — تهران، خیابان شهید بهشتی</span>
+        </div>
+
+        <p class="form__promise" style="margin-top:18px">
+          <i></i> برای استعلام فوری، فهرست اقلام را به واتساپ یا ایمیل فروش ارسال کنید.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="section section--steel" style="padding-block:clamp(40px,4.4vw,64px)">
+    <div class="container">
+      <div class="section-head" style="margin-bottom:28px">
+        <p class="eyebrow">دفاتر منطقه‌ای</p>
+        <h2 style="font-size:clamp(1.3rem,2vw,1.7rem)">شبکهٔ سورسینگ بین‌المللی</h2>
+      </div>
+      <div class="offices">
+        <div class="office"><b>عمان</b><span>Muscat</span></div>
+        <div class="office"><b>امارات</b><span>Dubai</span></div>
+        <div class="office"><b>چین</b><span>Shanghai</span></div>
+        <div class="office"><b>هنگ‌کنگ</b><span>Hong Kong</span></div>
+        <div class="office"><b>مجارستان</b><span>Budapest</span></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <img class="footer__logo" src="assets/img/logo-white.png" alt="آریو استیل کنترل" width="90" height="35">
+      <p>شرکت آریو استیل کنترل (سهامی خاص)<br>تأمین‌کننده تجهیزات صنایع نفت، گاز و پتروشیمی</p>
+      <div class="footer__offices"><span>عمان</span><span>امارات</span><span>چین</span><span>هنگ‌کنگ</span><span>مجارستان</span></div>
+    </div>
+    <div>
+      <h5>محصولات</h5>
+      <a href="products.html#piping">اقلام پایپینگ</a>
+      <a href="products.html#valves">شیرآلات صنعتی</a>
+      <a href="products.html#inst">ابزار دقیق</a>
+      <a href="products.html#rotating">تجهیزات دوار</a>
+      <a href="products.html#eng">ساخت و مهندسی</a>
+    </div>
+    <div>
+      <h5>شرکت</h5>
+      <a href="about.html">درباره ما</a>
+      <a href="projects.html">پروژه‌ها</a>
+      <a href="index.html#process">فرایند تأمین</a>
+      <a href="contact.html">تماس با ما</a>
+    </div>
+    <div>
+      <h5>تماس</h5>
+      <a href="tel:+982188540198" dir="ltr">+98 21 8854 0198</a>
+      <a href="mailto:info@ariosteel.com" dir="ltr">info@ariosteel.com</a>
+      <p class="muted">شنبه تا چهارشنبه، ۸:۰۰ تا ۱۷:۰۰</p>
+    </div>
+  </div>
+  <div class="container footer__bottom">
+    <span>© ۱۴۰۵ آریو استیل کنترل — تمامی حقوق محفوظ است.</span>
+    <span class="muted">طراحی: پیش‌نمایش</span>
+  </div>
+</footer>
+
+<div class="cta-bar" aria-label="اقدام سریع">
+  <a href="tel:+982188540198">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6.5 3h3l1.5 4-2 1.5a12 12 0 0 0 6.5 6.5L17 13l4 1.5v3a3 3 0 0 1-3.2 3A17 17 0 0 1 3.5 6.2 3 3 0 0 1 6.5 3Z"/></svg>
+    تماس
+  </a>
+  <a href="https://wa.me/982188540198" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20l1.4-4A8 8 0 1 1 9 19.4L4 20Z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5"/></svg>
+    واتساپ
+  </a>
+  <a class="cta-bar__main" href="#rfq">استعلام قیمت</a>
+</div>
+
+<div class="modal" id="catalogModal" hidden>
+  <div class="modal__backdrop" data-close></div>
+  <div class="modal__panel" role="dialog" aria-modal="true" aria-labelledby="catalogTitle">
+    <div class="modal__head">
+      <div>
+        <h3 id="catalogTitle">کاتالوگ تأمین — آریو استیل کنترل</h3>
+        <p>برای ورق زدن، افقی بکشید یا اسکرول کنید</p>
+      </div>
+      <button class="modal__close" type="button" data-close aria-label="بستن">×</button>
+    </div>
+    <div class="flip" id="flip">
+      <img src="assets/img/catalog/page-1.jpg" alt="جلو جلد کاتالوگ" loading="lazy">
+      <img src="assets/img/catalog/page-2.jpg" alt="صفحهٔ ۲ کاتالوگ" loading="lazy">
+      <img src="assets/img/catalog/page-3.jpg" alt="صفحهٔ ۳ کاتالوگ — محصولات پایپینگ و شیرآلات" loading="lazy">
+      <img src="assets/img/catalog/page-4.jpg" alt="صفحهٔ ۴ کاتالوگ" loading="lazy">
+      <img src="assets/img/catalog/page-5.jpg" alt="صفحهٔ ۵ کاتالوگ" loading="lazy">
+      <img src="assets/img/catalog/page-6.jpg" alt="صفحهٔ ۶ کاتالوگ — برندهای ابزار دقیق" loading="lazy">
+      <img src="assets/img/catalog/page-7.jpg" alt="صفحهٔ ۷ کاتالوگ" loading="lazy">
+    </div>
+    <div class="modal__foot">
+      <span>کاتالوگ رسمی شرکت — ۷ صفحه</span>
+      <a class="btn btn--solid" href="contact.html#rfq">درخواست نسخهٔ PDF</a>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+<div class="grain" aria-hidden="true"></div>
+</body>
+</html>

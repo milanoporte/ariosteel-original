@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E — انسانی و شرکت</title>
+<style>
+  @font-face{font-family:Estedad;src:url(../assets/fonts/Estedad-var.woff2) format("woff2");font-weight:100 900;font-display:swap}
+  @font-face{font-family:Vazirmatn;src:url(../assets/fonts/Vazirmatn.woff2) format("woff2");font-weight:100 900;font-display:swap}
+  :root{
+    --navy:#0c2d5a; --navy-2:#0a2447; --paper:#f7f8fa; --white:#fff;
+    --ink:#13202f; --body:#4e5c6d; --soft:#7d8a99; --line:#e4e9f0;
+    --red:#d81f26; --red-2:#b8161d;
+    --fd:Estedad,Vazirmatn,sans-serif; --ff:Vazirmatn,sans-serif;
+    --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+    --sh:0 2px 4px rgba(12,45,90,.04),0 18px 40px -22px rgba(12,45,90,.28);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--ff);
+       font-size:15.5px;line-height:2;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+  .wrap{max-width:1280px;margin:0 auto;padding:0 40px}
+  .mono{font-family:var(--mono);font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--soft)}
+  h1,h2,h3{font-family:var(--fd);letter-spacing:-.02em;text-wrap:balance}
+
+  /* top bar */
+  .bar{background:var(--red);color:#fff;font-size:11.5px}
+  .bar__in{display:flex;align-items:center;justify-content:space-between;height:38px;gap:18px}
+  .bar a{color:#ffe3e4;display:inline-flex;align-items:center;gap:6px}
+  .bar a:hover{color:#fff}
+  .bar__r{display:flex;align-items:center;gap:18px}
+  .bar__l{display:flex;align-items:center;gap:14px;font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:#ffd9db}
+  .bar a[href^="tel"],.bar a[href^="mailto"],
+  .f a[href^="tel"],.f a[href^="mailto"]{direction:ltr;unicode-bidi:isolate;text-align:right}
+
+  /* header */
+  header{background:var(--white);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+  .head{display:flex;align-items:center;height:80px;gap:24px}
+  nav{margin-inline-start:26px}
+  .brand{display:flex;align-items:center;gap:10px}
+  .brand img{height:34px;width:auto}
+  .brand b{font-family:var(--fd);font-weight:800;font-size:17px;letter-spacing:-.01em;display:block;line-height:1.2}
+  .brand small{display:block;font-family:var(--mono);font-size:8.5px;letter-spacing:.16em;color:var(--soft);margin-top:2px}
+  nav{display:flex;align-items:center;gap:26px;font-size:14px;color:#2b3b4e}
+  nav a{padding:6px 0;border-bottom:2px solid transparent;transition:.18s}
+  nav a:hover{color:var(--navy);border-color:var(--red)}
+  .head__act{display:flex;align-items:center;gap:12px;margin-inline-start:auto}
+  .pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 20px;
+        border-radius:999px;background:var(--red);color:#fff;font-size:13.5px;font-weight:600;
+        box-shadow:0 10px 22px -12px rgba(216,31,38,.85);transition:.2s;white-space:nowrap}
+  .pill:hover{background:var(--red-2);transform:translateY(-1px)}
+  .pill--ghost{background:#fff;color:var(--navy);border:1px solid #d3dbe6;box-shadow:none}
+  .pill--ghost:hover{background:#fff;border-color:#a9b6c6;color:var(--navy)}
+  .icon-btn{width:44px;height:44px;border:1px solid var(--line);border-radius:999px;display:grid;place-items:center;
+            background:#fff;color:#33445a}
+  .icon-btn:hover{border-color:#bcc7d5}
+
+  /* hero */
+  .hero{padding:52px 0 76px;position:relative}
+  .hero__grid{display:grid;grid-template-columns:1.04fr .96fr;gap:52px;align-items:center}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);
+           border-radius:999px;padding:5px 13px;font-size:11.5px;color:var(--body);box-shadow:0 1px 2px rgba(12,45,90,.04)}
+  .eyebrow i{width:6px;height:6px;border-radius:50%;background:var(--red);display:block}
+  h1{font-size:clamp(34px,4.5vw,58px);font-weight:800;line-height:1.36;margin:20px 0 0}
+  h1 em{font-style:normal;color:var(--red)}
+  .hero p{margin:18px 0 0;max-width:46ch;color:var(--body);font-size:16px;line-height:2.15}
+  .acts{display:flex;gap:10px;margin-top:28px;flex-wrap:wrap}
+  .chips{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:26px;padding-top:20px;border-top:1px solid var(--line)}
+  .chips li{list-style:none;display:flex;align-items:center;gap:7px;font-size:12px;color:#54637a}
+  .chips{padding-inline-start:0}
+  .chips svg{width:15px;height:15px;color:#1f9d63;flex:none}
+  .hero__media{position:relative}
+  .hero__media img{width:100%;height:430px;object-fit:cover;border-radius:26px;box-shadow:var(--sh)}
+  .hero__cap{position:absolute;top:16px;inset-inline-start:16px;background:rgba(255,255,255,.92);
+             backdrop-filter:blur(6px);border-radius:999px;padding:5px 12px;font-family:var(--mono);
+             font-size:9.5px;letter-spacing:.1em;color:#33445a}
+  .float{position:absolute;bottom:-26px;inset-inline-start:22px;background:#fff;border-radius:20px;
+         box-shadow:0 20px 44px -18px rgba(12,45,90,.35);padding:16px 22px;display:flex;gap:22px}
+  .float div + div{border-inline-start:1px solid var(--line);padding-inline-start:22px}
+  .float b{display:block;font-family:var(--fd);font-weight:800;font-size:27px;line-height:1.1;letter-spacing:-.02em}
+  .float span{font-size:11px;color:var(--soft)}
+
+  /* section head */
+  .sec{padding-block:70px 0}
+  .sec__head{display:flex;align-items:flex-end;justify-content:space-between;gap:40px;flex-wrap:wrap;margin-bottom:26px}
+  .sec__head h2{font-size:clamp(24px,2.8vw,34px);font-weight:800;margin:0}
+  .sec__head p{margin:8px 0 0;max-width:52ch;color:var(--body);font-size:14px;line-height:2.05}
+  .rule{width:46px;height:3px;background:var(--red);border-radius:2px;margin-top:14px}
+  .link{font-size:12.5px;color:var(--navy);border-bottom:1px solid #c3cedb;padding-bottom:3px;white-space:nowrap}
+  .link:hover{color:var(--red);border-color:var(--red)}
+
+  /* quick access mosaic */
+  .mosaic{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .tile{position:relative;border-radius:22px;overflow:hidden;height:236px;display:block;box-shadow:var(--sh)}
+  .tile img{width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+  .tile:hover img{transform:scale(1.04)}
+  .tile::after{content:"";position:absolute;inset:0;
+    background:linear-gradient(to top,rgba(9,29,56,.88) 0%,rgba(9,29,56,.34) 46%,rgba(9,29,56,.08) 100%)}
+  .tile__txt{position:absolute;inset-inline:20px;bottom:18px;z-index:2;color:#fff}
+  .tile__txt b{display:block;font-family:var(--fd);font-weight:800;font-size:20px}
+  .tile__txt span{display:block;font-size:12px;color:rgba(255,255,255,.8);margin-top:2px;line-height:1.8}
+  .tile__go{position:absolute;top:16px;inset-inline-start:16px;z-index:2;width:34px;height:34px;border-radius:50%;
+    border:1px solid rgba(255,255,255,.45);color:#fff;display:grid;place-items:center;
+    background:rgba(255,255,255,.08);transition:.2s}
+  .tile:hover .tile__go{background:var(--red);border-color:var(--red)}
+
+  /* activity cards */
+  .acts-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .acard{background:#fff;border-radius:20px;overflow:hidden;box-shadow:var(--sh);transition:.24s;display:flex;flex-direction:column}
+  .acard:hover{transform:translateY(-3px);box-shadow:0 4px 8px rgba(12,45,90,.05),0 28px 56px -26px rgba(12,45,90,.4)}
+  .acard img{height:190px;width:100%;object-fit:cover}
+  .acard__b{padding:20px 22px 22px;display:flex;flex-direction:column;flex:1}
+  .acard h3{font-size:17px;font-weight:700;margin:0 0 6px}
+  .acard p{margin:0;font-size:13px;line-height:1.95;color:var(--body)}
+  .acard .spec{font-family:var(--mono);font-size:10px;letter-spacing:.06em;color:var(--soft);
+               direction:ltr;text-align:right;margin-top:12px}
+  .acard .link{margin-top:auto;padding-top:16px;align-self:flex-start}
+
+  /* news */
+  .news{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .ncard{display:block}
+  .ncard img{height:150px;width:100%;object-fit:cover;border-radius:16px}
+  .ncard time{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--soft);margin-top:12px}
+  .ncard b{display:block;font-size:13.5px;font-weight:600;line-height:1.85;margin-top:4px}
+  .ncard:hover b{color:var(--red)}
+  .ncard:hover img{opacity:.92}
+
+  /* numbers */
+  .nums{background:var(--navy);border-radius:26px;padding:38px 36px;margin-top:64px;
+        display:grid;grid-template-columns:repeat(4,1fr);gap:24px;position:relative;overflow:hidden}
+  .nums::before{content:"";position:absolute;inset:0;
+    background:radial-gradient(600px 220px at 100% 0%,rgba(255,255,255,.09),transparent 72%)}
+  .nums div{position:relative;z-index:2;border-inline-start:1px solid rgba(255,255,255,.14);padding-inline-start:22px}
+  .nums div:first-child{border:0;padding-inline-start:0}
+  .nums b{display:block;font-family:var(--fd);font-weight:800;font-size:clamp(30px,3.4vw,44px);
+          color:#fff;line-height:1.1;letter-spacing:-.02em}
+  .nums span{display:block;font-size:11.5px;color:rgba(255,255,255,.66);margin-top:6px}
+
+  /* quote */
+  .quote{padding-block:76px 0}
+  .quote blockquote{max-width:940px}
+  .quote blockquote{margin:0;font-family:var(--fd);font-weight:600;font-size:clamp(19px,2.2vw,26px);
+    line-height:1.95;letter-spacing:-.01em;padding-inline-start:24px;border-inline-start:3px solid var(--red);text-wrap:pretty}
+  .quote footer{display:flex;align-items:center;gap:10px;margin-top:18px;padding-inline-start:27px;
+    font-size:12px;color:var(--soft)}
+  .quote footer b{color:var(--ink);font-weight:600}
+
+  /* cta */
+  .cta{background:var(--navy);border-radius:26px;padding:42px 44px;margin-top:76px;color:#fff;
+       display:flex;align-items:center;justify-content:space-between;gap:32px;position:relative;overflow:hidden}
+  .cta::before{content:"";position:absolute;inset:0;
+    background:radial-gradient(520px 200px at 0% 0%,rgba(216,31,38,.28),transparent 70%)}
+  .cta h2{font-size:clamp(22px,2.6vw,30px);margin:0;position:relative;z-index:2}
+  .cta p{margin:8px 0 0;color:rgba(255,255,255,.7);font-size:13.5px;position:relative;z-index:2}
+  .cta .pill{position:relative;z-index:2;height:50px;padding:0 26px}
+  .cta__side{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:10px}
+  .cta__note{font-size:11.5px;color:rgba(255,255,255,.6)}
+
+  /* footer */
+  footer.site{background:var(--navy-2);color:#fff;margin-top:76px;border-top:4px solid var(--red)}
+  .f__grid{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:40px;padding:46px 0 34px}
+  .f__brand img{height:38px;filter:brightness(0) invert(1)}
+  .f__brand p{margin:14px 0 0;font-size:12px;line-height:2;color:rgba(255,255,255,.62);max-width:34ch}
+  .f h5{font-family:var(--fd);font-size:13px;font-weight:700;margin:0 0 12px;color:#fff}
+  .f a{display:block;font-size:12.5px;color:rgba(255,255,255,.7);padding:4px 0}
+  .f a:hover{color:#fff}
+  .f__bottom{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+             border-top:1px solid rgba(255,255,255,.12);padding:16px 0 26px;font-size:11px;color:rgba(255,255,255,.5)}
+  .f__bottom span{font-family:var(--mono);font-size:10px;letter-spacing:.08em}
+
+  .switch{position:fixed;inset-inline:0;bottom:0;z-index:99;background:#08182f;color:#eee;
+           display:flex;align-items:center;justify-content:center;gap:6px;padding:8px 14px;
+           font-family:var(--mono);font-size:10.5px;letter-spacing:.08em}
+  .switch a{color:#93a3b8;padding:4px 9px;border:1px solid #1e3552;border-radius:6px;white-space:nowrap}
+  .switch a:hover{color:#fff}
+  .switch a.on{background:#fff;color:#08182f;border-color:#fff}
+  .switch span{color:#5f748e;margin-inline-end:8px}
+
+  @media(max-width:900px){
+    .wrap{padding:0 18px}
+    nav,.bar__l{display:none}
+    .head{height:auto;padding-block:12px;gap:12px}
+    .brand small{display:none}
+    .head__act .pill{display:none}
+    .hero{padding-top:30px;padding-bottom:56px}
+    .hero__grid{grid-template-columns:1fr;gap:34px}
+    .hero__media img{height:280px;border-radius:20px}
+    .float{position:static;margin-top:14px;box-shadow:var(--sh);justify-content:space-between}
+    .mosaic{grid-template-columns:1fr}
+    .tile{height:190px}
+    .acts-grid{grid-template-columns:1fr}
+    .news{grid-template-columns:1fr 1fr;gap:14px}
+    .ncard img{height:120px}
+    .nums{grid-template-columns:1fr 1fr;padding:26px 22px;gap:18px;margin-top:48px}
+    .nums div:nth-child(3){border:0;padding-inline-start:0}
+    .cta{flex-direction:column;align-items:flex-start;padding:28px 24px;margin-top:52px}
+    .cta__side{align-items:flex-start}
+    .f__grid{grid-template-columns:1fr 1fr;gap:26px;padding:34px 0 20px}
+    .f__brand{grid-column:1/-1}
+    footer.site{margin-top:56px}
+    body{padding-bottom:44px}
+    .switch{justify-content:flex-start;overflow-x:auto;padding-inline:10px;scrollbar-width:none}
+    .switch::-webkit-scrollbar{display:none}
+  }
+</style>
+</head>
+<body>
+
+<div class="bar"><div class="wrap bar__in">
+  <div class="bar__r">
+    <a href="tel:+982188000000">۰۲۱–۸۸۰۰۰۰۰۰</a>
+    <a href="mailto:sales@ariosteel.ir">sales@ariosteel.ir</a>
+  </div>
+  <div class="bar__l"><span>FA</span><span>EN</span></div>
+</div></div>
+
+<header><div class="wrap head">
+  <a class="brand" href="../index.html">
+    <img src="../assets/img/logo-red.png" alt="آریو استیل کنترل">
+    <div><b>آریو استیل کنترل</b><small>ARIO STEEL CONTROL</small></div>
+  </a>
+  <nav>
+    <a href="#">محصولات</a>
+    <a href="#">پروژه‌ها</a>
+    <a href="#">درباره ما</a>
+    <a href="#">مدارک فنی</a>
+    <a href="#">تماس</a>
+  </nav>
+  <div class="head__act">
+    <a class="pill" href="#">استعلام قیمت</a>
+    <span class="icon-btn" aria-hidden="true">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+    </span>
+  </div>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <div class="hero__grid">
+    <div>
+      <span class="eyebrow"><i></i> از ۱۳۸۵ — تأمین تجهیزات نفت، گاز و پتروشیمی</span>
+      <h1>تأمینی که کارخانه را <em>از کار نمی‌اندازد</em>.</h1>
+      <p>از اقلام پایپینگ و شیرآلات تا ابزار دقیق؛ با مدارک فنی کامل، بازرسی شخص ثالث
+         و یک کارشناس مشخص برای هر گروه کالا — از استعلام تا تحویل.</p>
+      <div class="acts">
+        <a class="pill" href="#">ارسال استعلام</a>
+        <a class="pill pill--ghost" href="#">گروه‌های کالا</a>
+      </div>
+      <ul class="chips">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6L9 17l-5-5"/></svg> پاسخ تا ۲۴ ساعت کاری</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6L9 17l-5-5"/></svg> مدارک و MTC کامل</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6L9 17l-5-5"/></svg> بازرسی شخص ثالث</li>
+      </ul>
+    </div>
+    <div class="hero__media">
+      <img src="../assets/img/hero-plant.jpg" alt="پالایشگاه">
+      <span class="hero__cap">PLANT — SOUTH PARS</span>
+      <div class="float">
+        <div><b>۱۶۷</b><span>قرارداد ثبت‌شده</span></div>
+        <div><b>۹۸٪</b><span>تحویل در زمان مقرر</span></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="wrap sec">
+  <div class="sec__head">
+    <div>
+      <h2>دسترسی سریع</h2>
+      <p>هر چیزی که برای شروع لازم داری، در یک قدم.</p>
+    </div>
+  </div>
+  <div class="mosaic">
+    <a class="tile" href="#">
+      <img src="../assets/img/cap-piping.jpg" alt="">
+      <span class="tile__go"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></span>
+      <div class="tile__txt"><b>محصولات</b><span>۵ گروه کالا، بیش از ۶۰ قلم</span></div>
+    </a>
+    <a class="tile" href="#">
+      <img src="../assets/img/cinema-refinery.jpg" alt="">
+      <span class="tile__go"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></span>
+      <div class="tile__txt"><b>پروژه‌ها</b><span>۳۰ پروژهٔ شاخص در پالایشگاه و پتروشیمی</span></div>
+    </a>
+    <a class="tile" href="#">
+      <img src="../assets/img/cinema-yard.jpg" alt="">
+      <span class="tile__go"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></span>
+      <div class="tile__txt"><b>درباره ما</b><span>۲۰ سال تأمین در صنعت نفت و گاز</span></div>
+    </a>
+    <a class="tile" href="#">
+      <img src="../assets/img/instrument.jpg" alt="">
+      <span class="tile__go"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></span>
+      <div class="tile__txt"><b>همکاری با ما</b><span>تأمین‌کننده یا نمایندهٔ برند هستید؟</span></div>
+    </a>
+  </div>
+</section>
+
+<section class="wrap sec">
+  <div class="sec__head">
+    <div>
+      <h2>حوزه‌های فعالیت</h2>
+      <p>سه گروهی که بیشترین سهم را در قراردادهای ما دارند.</p>
+      <div class="rule"></div>
+    </div>
+    <a class="link" href="#">همهٔ گروه‌های کالا ←</a>
+  </div>
+  <div class="acts-grid">
+    <a class="acard" href="#">
+      <img src="../assets/img/cap-piping.jpg" alt="">
+      <div class="acard__b">
+        <h3>اقلام پایپینگ</h3>
+        <p>زانویی، فلنج، تی و ردیوسر تا ۵۶ اینچ، با مدارک ریخته‌گری و تست فشار.</p>
+        <div class="spec">ASME B16.9 · MSS SP-75</div>
+        <span class="link">مشاهدهٔ اقلام ←</span>
+      </div>
+    </a>
+    <a class="acard" href="#">
+      <img src="../assets/img/valves.jpg" alt="">
+      <div class="acard__b">
+        <h3>شیرآلات صنعتی</h3>
+        <p>شیرهای دروازه‌ای، توپی و پروانه‌ای برای کلاس ۱۵۰ تا ۲۵۰۰.</p>
+        <div class="spec">API 6D · API 600</div>
+        <span class="link">مشاهدهٔ شیرآلات ←</span>
+      </div>
+    </a>
+    <a class="acard" href="#">
+      <img src="../assets/img/instrument.jpg" alt="">
+      <div class="acard__b">
+        <h3>ابزار دقیق</h3>
+        <p>ترانسمیتر، فلومتر و کنترلر با کالیبراسیون و گواهی سازنده.</p>
+        <div class="spec">4–20 mA · HART</div>
+        <span class="link">مشاهدهٔ ابزار دقیق ←</span>
+      </div>
+    </a>
+  </div>
+
+  <div class="nums">
+    <div><b>۱۶۷</b><span>قرارداد ثبت‌شده</span></div>
+    <div><b>۹۸٪</b><span>تحویل در زمان مقرر</span></div>
+    <div><b>۱۴</b><span>استان تحت پوشش</span></div>
+    <div><b>۲۰</b><span>سال تجربهٔ تأمین</span></div>
+  </div>
+</section>
+
+<section class="wrap sec">
+  <div class="sec__head">
+    <div>
+      <h2>تازه‌ترین‌ها</h2>
+      <p>خبرها و به‌روزرسانی‌های شرکت.</p>
+    </div>
+    <a class="link" href="#">آرشیو اخبار ←</a>
+  </div>
+  <div class="news">
+    <a class="ncard" href="#">
+      <img src="../assets/img/cinema-refinery.jpg" alt="">
+      <time>۱۸ آبان ۱۴۰۵</time>
+      <b>قرارداد تأمین شیرآلات یک واحد الفین امضا شد</b>
+    </a>
+    <a class="ncard" href="#">
+      <img src="../assets/img/instrument.jpg" alt="">
+      <time>۰۲ آبان ۱۴۰۵</time>
+      <b>گروه کالای ابزار دقیق میدانی اضافه شد</b>
+    </a>
+    <a class="ncard" href="#">
+      <img src="../assets/img/cinema-yard.jpg" alt="">
+      <time>۲۴ مهر ۱۴۰۵</time>
+      <b>حضور در نمایشگاه تخصصی صنعت نفت</b>
+    </a>
+    <a class="ncard" href="#">
+      <img src="../assets/img/cap-rotating.jpg" alt="">
+      <time>۱۰ مهر ۱۴۰۵</time>
+      <b>کاتالوگ محصولات به‌روزرسانی شد</b>
+    </a>
+  </div>
+</section>
+
+<section class="wrap quote">
+  <blockquote>«ما یک قطعه نمی‌فروشیم؛ مسئولیت می‌گیریم که آن قطعه، درست و به‌موقع، سرِ جایش بنشیند.»</blockquote>
+  <footer><b>مدیرعامل</b><span>— آریو استیل کنترل</span></footer>
+</section>
+
+<section class="wrap">
+  <div class="cta">
+    <div>
+      <h2>فهرست اقلام یا دیتاشیت را بفرستید</h2>
+      <p>کارشناس گروه مربوطه، حداکثر تا ۲۴ ساعت کاری قیمت و انطباق را اعلام می‌کند.</p>
+    </div>
+    <div class="cta__side">
+      <a class="pill" href="#">ارسال استعلام</a>
+      <span class="cta__note">یا تماس مستقیم: <bdi dir="ltr">۰۲۱–۸۸۰۰۰۰۰۰</bdi></span>
+    </div>
+  </div>
+</section>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="f__grid">
+      <div class="f__brand">
+        <img src="../assets/img/logo-white.png" alt="آریو استیل کنترل">
+        <p>تأمین‌کنندهٔ اقلام پایپینگ، شیرآلات صنعتی و ابزار دقیق برای صنایع نفت، گاز، پتروشیمی و نیرو.</p>
+      </div>
+      <div class="f">
+        <h5>محصولات</h5>
+        <a href="#">اقلام پایپینگ</a>
+        <a href="#">شیرآلات صنعتی</a>
+        <a href="#">ابزار دقیق</a>
+        <a href="#">تجهیزات دوار</a>
+      </div>
+      <div class="f">
+        <h5>شرکت</h5>
+        <a href="#">درباره ما</a>
+        <a href="#">پروژه‌ها</a>
+        <a href="#">مدارک و استانداردها</a>
+        <a href="#">فرصت‌های همکاری</a>
+      </div>
+      <div class="f">
+        <h5>تماس</h5>
+        <a href="tel:+982188000000">۰۲۱–۸۸۰۰۰۰۰۰</a>
+        <a href="mailto:sales@ariosteel.ir">sales@ariosteel.ir</a>
+        <a href="#">تهران، خیابان ...</a>
+      </div>
+    </div>
+    <div class="f__bottom">
+      <span>© ۱۴۰۵ ARIO STEEL CONTROL</span>
+      <span>TEHRAN · 35.689 N / 51.389 E</span>
+    </div>
+  </div>
+</footer>
+
+<div class="switch">
+  <span>STYLE</span>
+  <a href="index.html">همه</a>
+  <a href="a-light.html">A — روشن</a>
+  <a href="b-cinema.html">B — سینمایی</a>
+  <a href="c-soft.html">C — نرم</a>
+  <a href="d-brutal.html">D — بروتال</a>
+  <a class="on" href="e-mapna.html">E — انسانی</a>
+</div>
+
+</body>
+</html>

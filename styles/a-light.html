@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A — مهندسی روشن</title>
+<style>
+  @font-face{font-family:Estedad;src:url(../assets/fonts/Estedad-var.woff2) format("woff2");font-weight:100 900;font-display:swap}
+  @font-face{font-family:Vazirmatn;src:url(../assets/fonts/Vazirmatn.woff2) format("woff2");font-weight:100 900;font-display:swap}
+  :root{
+    --paper:#f1eee7; --paper-2:#e9e5dc; --ink:#14161a; --muted:#6d6a63;
+    --line:#d3cec3; --red:#d81f26;
+    --fd:Estedad,Vazirmatn,sans-serif; --ff:Vazirmatn,sans-serif;
+    --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--ff);
+       font-size:15px;line-height:1.85;-webkit-font-smoothing:antialiased;
+       background-image:linear-gradient(90deg,rgba(20,22,26,.035) 1px,transparent 1px);
+       background-size:calc(100% / 12) 100%}
+  .wrap{max-width:1340px;margin:0 auto;padding:0 44px}
+  a{color:inherit;text-decoration:none}
+  .mono{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+
+  /* top bar */
+  .top{border-bottom:1px solid var(--line);background:rgba(241,238,231,.86);backdrop-filter:blur(6px);position:sticky;top:0;z-index:9}
+  .top__in{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .brand{display:flex;align-items:baseline;gap:10px}
+  .brand b{font-family:var(--fd);font-weight:800;font-size:17px}
+  .brand span{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;color:var(--muted)}
+  .nav{display:flex;gap:26px;font-size:13px}
+  .nav a{color:#3d3f43;padding-bottom:2px;border-bottom:1px solid transparent}
+  .nav a:hover{border-color:var(--red);color:var(--ink)}
+
+  /* hero */
+  .hero{display:grid;grid-template-columns:1.12fr .88fr;border-bottom:1px solid var(--line)}
+  .hero__l{padding:56px 0 0;padding-inline-end:44px;border-inline-end:1px solid var(--line);position:relative}
+  .hero__r{position:relative;overflow:hidden;min-height:520px;background:#dcd8cf}
+  .hero__r img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.06) brightness(1.02);display:block}
+  .hero__cap{position:absolute;inset-inline-start:0;bottom:0;background:var(--paper);
+             padding:10px 14px;border-top:1px solid var(--line);border-inline-end:1px solid var(--line)}
+  .hero__cap b{font-family:var(--mono);font-size:10px;letter-spacing:.1em}
+  .mark{position:absolute;width:13px;height:13px;color:#8e8a82}
+  .mark::before,.mark::after{content:"";position:absolute;background:currentColor}
+  .mark::before{inset-block:6px;inset-inline:0;height:1px}
+  .mark::after{inset-inline:6px;inset-block:0;width:1px}
+  .m1{top:18px;inset-inline-start:18px} .m2{top:18px;inset-inline-end:18px}
+
+  .kick{display:flex;align-items:center;gap:10px;margin-bottom:26px}
+  .kick i{width:7px;height:7px;background:var(--red);border-radius:50%;display:block}
+  h1{font-family:var(--fd);font-weight:800;font-size:clamp(40px,5.1vw,76px);line-height:1.08;
+     letter-spacing:-.025em;margin:0}
+  h1,h2,h3{text-wrap:balance}
+  h1 em{font-style:normal;color:var(--red)}
+  .lede{margin:24px 0 0;max-width:44ch;color:#3f4247;font-size:15px;line-height:2}
+  .acts{display:flex;gap:10px;margin-top:32px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:9px;height:48px;padding:0 24px;font-size:13.5px;
+       border:1px solid var(--ink);border-radius:2px;transition:.2s}
+  .btn--fill{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  .btn--fill:hover{background:var(--red);border-color:var(--red)}
+  .btn:hover{border-color:var(--red);color:var(--red)}
+  .btn--fill:hover{color:#fff}
+
+  .meta{display:grid;grid-template-columns:repeat(3,1fr);margin-top:48px;border-top:1px solid var(--line)}
+  .meta div{padding:16px 0 22px;padding-inline-end:16px;border-inline-end:1px solid var(--line)}
+  .meta div:first-child{border-inline-end:0}
+  .meta b{display:block;font-family:var(--fd);font-weight:800;font-size:30px;letter-spacing:-.02em;line-height:1.1}
+  .meta span{font-size:11.5px;color:var(--muted)}
+
+  /* section */
+  .sec{padding:64px 0 56px;border-bottom:1px solid var(--line)}
+  .sec__head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:28px}
+  h2{font-family:var(--fd);font-weight:800;font-size:clamp(24px,2.6vw,36px);line-height:1.2;margin:0;letter-spacing:-.02em}
+  .rows{border-top:1px solid var(--ink)}
+  .row{display:grid;grid-template-columns:56px 1fr 1.1fr 130px;align-items:center;gap:20px;
+       padding:18px 0;border-bottom:1px solid var(--line);transition:.2s}
+  .row:hover{background:var(--paper-2)}
+  .row i{font-family:var(--mono);font-size:11px;color:var(--red);letter-spacing:.06em}
+  .row b{font-family:var(--fd);font-weight:700;font-size:18px}
+  .row em{font-style:normal;font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.06em;direction:ltr;text-align:start}
+  .row u{text-decoration:none;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--ink);
+         border:1px solid var(--line);padding:5px 9px;justify-self:start}
+
+  footer{padding:34px 0 40px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+  .switch{position:fixed;inset-inline:0;bottom:0;z-index:99;background:#14161a;color:#eee;
+           display:flex;align-items:center;justify-content:center;gap:6px;padding:8px 14px;
+           font-family:var(--mono);font-size:10.5px;letter-spacing:.08em}
+  .switch a{color:#a9adb3;padding:4px 9px;border:1px solid #2c3037}
+  .switch a:hover{color:#fff;border-color:#555}
+  .switch a.on{background:#fff;color:#14161a;border-color:#fff}
+  .switch span{color:#6f757d;margin-inline-end:8px}
+  @media(max-width:900px){
+    .wrap{padding:0 20px}
+    .hero{grid-template-columns:1fr}
+    .hero__l{padding:34px 0 0;border-inline-end:0}
+    .hero__r{min-height:300px;order:-1}
+    .nav{display:none}
+    .row{grid-template-columns:40px 1fr;gap:8px}
+    .row em,.row u{display:none}
+    .meta{grid-template-columns:1fr 1fr}
+    body{background-size:calc(100% / 4) 100%;padding-bottom:44px}
+  }
+@media(max-width:640px){.switch{justify-content:flex-start;overflow-x:auto;padding-inline:10px;scrollbar-width:none}.switch::-webkit-scrollbar{display:none}}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wrap top__in">
+  <div class="brand"><b>آریو استیل کنترل</b><span>ARIO STEEL CONTROL</span></div>
+  <nav class="nav"><a href="#">محصولات</a><a href="#">پروژه‌ها</a><a href="#">درباره</a><a href="#">تماس</a></nav>
+  <span class="mono">۱۴۰۵ / FA</span>
+</div></header>
+
+<section class="hero">
+  <div class="hero__l">
+    <span class="mark m1"></span><span class="mark m2"></span>
+    <div class="kick"><i></i><span class="mono">۰۱ — تأمین تجهیزات صنایع نفت و گاز</span></div>
+    <h1>تأمین <em>دقیق</em>،<br>در زمان‌بندی مشخص.</h1>
+    <p class="lede">اقلام پایپینگ، شیرآلات و ابزار دقیق برای پالایشگاه‌ها، پتروشیمی‌ها و نیروگاه‌ها؛
+      با مدارک فنی، بازرسی شخص ثالث و تأمین از وندورهای مورد تأیید کارفرما.</p>
+    <div class="acts">
+      <a class="btn btn--fill" href="#">ارسال استعلام ←</a>
+      <a class="btn" href="#">کاتالوگ ۷ صفحه‌ای</a>
+    </div>
+    <div class="meta">
+      <div><b>۱۶۷</b><span>قرارداد ثبت‌شده</span></div>
+      <div><b>۱۴</b><span>استان تحت پوشش</span></div>
+      <div><b>۲۰</b><span>سال تجربهٔ تأمین</span></div>
+    </div>
+  </div>
+  <div class="hero__r">
+    <img src="../assets/img/hero-plant.jpg" alt="">
+    <div class="hero__cap"><b>PLANT — 03 / SOUTH PARS</b></div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="sec__head">
+      <h2>گروه‌های کالا</h2>
+      <span class="mono">۰۵ گروه / ۶۰+ قلم</span>
+    </div>
+    <div class="rows">
+      <div class="row"><i>01</i><b>اقلام پایپینگ</b><em>ASME B16.9 · MSS SP-75 · ¼–۵۶ اینچ</em><u>STOCK</u></div>
+      <div class="row"><i>02</i><b>شیرآلات صنعتی</b><em>API 6D · API 600 · CLASS 150–2500</em><u>STOCK</u></div>
+      <div class="row"><i>03</i><b>ابزار دقیق</b><em>4–20 mA · HART · PROFIBUS</em><u>ORDER</u></div>
+      <div class="row"><i>04</i><b>تجهیزات دوار</b><em>API 610 · ISO 13709</em><u>ORDER</u></div>
+      <div class="row"><i>05</i><b>ساخت و مهندسی</b><em>REVERSE ENGINEERING · SKID</em><u>EPC</u></div>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;width:100%">
+  <span class="mono">© ۱۴۰۵ ARIO STEEL CONTROL</span>
+  <span class="mono">TEHRAN · ۳۵.۶۸۹ / ۵۱.۳۸۹</span>
+</div></footer>
+
+<div class="switch">
+  <span>STYLE</span>
+  <a href="index.html">همه</a>
+  <a class="on" href="a-light.html">A — روشن</a>
+  <a href="b-cinema.html">B — سینمایی</a>
+  <a href="c-soft.html">C — نرم</a>
+  <a href="d-brutal.html">D — بروتال</a>
+  <a href="e-mapna.html">E — انسانی</a>
+</div>
+
+</body>
+</html>
